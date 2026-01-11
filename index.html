@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyDecay | Creative Technologist</title>
+    
+    <!-- Fonts: Space Grotesk for Headers (Tech feel), Inter for Body (Readability) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CORE THEME VARIABLES --- */
+        :root {
+            --bg: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-sec: #8892b0;
+            --primary: #0affff; /* Cyan - Represents CV/AI */
+            --secondary: #bd34fe; /* Purple - Represents Creative/Web */
+        }
+
+        /* Reset & Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; /* Custom Cursor Enabled */ }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- ANIMATED BACKGROUND (The "Living" Feel) --- */
+        .ambient-light {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at 15% 50%, rgba(189, 52, 254, 0.08), transparent 25%),
+                        radial-gradient(circle at 85% 30%, rgba(10, 255, 255, 0.08), transparent 25%);
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 10s infinite ease-in-out;
+        }
+        .blob-1 { top: 20%; left: 20%; width: 300px; height: 300px; background: var(--secondary); animation-delay: 0s; }
+        .blob-2 { bottom: 20%; right: 20%; width: 400px; height: 400px; background: var(--primary); animation-delay: -5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, -20px) scale(1.1); }
+        }
+
+        /* --- CUSTOM CURSOR (UX Requirement: Subtle Interaction) --- */
+        .cursor-dot, .cursor-outline {
+            position: fixed; top: 0; left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot { width: 8px; height: 8px; background: white; }
+        .cursor-outline {
+            width: 40px; height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* --- LAYOUT UTILITY --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+
+        /* --- HERO SECTION (5-Second Rule: Who, What, Where) --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(10, 255, 255, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(10, 255, 255, 0.2);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #fff, #a5a5a5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-sec);
+            max-width: 500px;
+            margin-bottom: 40px;
+        }
+
+        .btn-group { display: flex; gap: 20px; }
+        
+        .btn {
+            position: relative;
+            padding: 14px 28px;
+            font-weight: 700;
+            color: white;
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Button Hover Effect */
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0%; height: 100%;
+            background: white;
+            transition: 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            z-index: -1;
+        }
+        .btn:hover { color: black; border-color: white; }
+        .btn:hover::before { width: 100%; }
+
+        /* --- 3D PROFILE CARD --- */
+        .profile-card-wrap { perspective: 1000px; }
+        .profile-card {
+            width: 350px;
+            height: 450px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.1s;
+            overflow: hidden;
+        }
+        
+        .profile-img {
+            width: 100%; height: 100%; object-fit: cover; opacity: 0.8;
+            transition: 0.5s;
+        }
+        .profile-card:hover .profile-img { opacity: 1; transform: scale(1.05); }
+
+        /* --- TECH STRIP (Hirability: Lists, not bars) --- */
+        .tech-strip {
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 20px 0;
+            margin: 0;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            overflow-x: auto; /* Safety for mobile */
+        }
+        .tech-item {
+            font-family: 'Space Grotesk';
+            color: var(--text-sec);
+            font-size: 1.2rem;
+            white-space: nowrap;
+        }
+        .separator { color: var(--primary); }
+
+        /* --- SECTIONS COMMON --- */
+        .projects { padding: 100px 0; }
+        .section-header {
+            margin-bottom: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+        }
+        .section-header h2 { font-size: 3rem; }
+        .section-header p { color: var(--text-sec); max-width: 300px; text-align: right; }
+
+        /* --- CYBERNETICS LAB GRID (The X-Factor) --- */
+        /* This layout looks like a System HUD, distinct from the web projects */
+        .cyber-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 30px;
+            opacity: 0; /* JS Reveal Start State */
+            transform: translateY(30px);
+            transition: 0.8s ease-out;
+        }
+        .cyber-grid.visible { opacity: 1; transform: translateY(0); }
+
+        .cyber-visual {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--primary);
+            min-height: 300px;
+        }
+        .cyber-visual img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .overlay-text {
+            position: absolute; bottom: 10px; left: 10px;
+            color: var(--primary); font-family: 'Space Grotesk'; font-size: 0.8rem;
+            background: rgba(0,0,0,0.7); padding: 5px 10px;
+            border: 1px solid var(--primary);
+        }
+
+        .cyber-list { display: flex; flex-direction: column; gap: 20px; }
+
+        .cyber-item {
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 15px;
+        }
+
+        .cyber-head {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+        }
+
+        .code-name { color: var(--text-main); font-family: 'Space Grotesk'; font-size: 1.1rem; }
+        .status { font-size: 0.7rem; color: var(--primary); border: 1px solid var(--primary); padding: 2px 6px; border-radius: 4px; }
+        .cyber-item p { font-size: 0.9rem; color: var(--text-sec); }
+
+        .cyber-link {
+            margin-top: 20px; color: var(--primary); font-weight: bold; letter-spacing: 1px;
+            display: inline-block; transition: 0.3s;
+        }
+        .cyber-link:hover { transform: translateX(5px); }
+
+        /* --- IMMERSIVE WEB LIST (The Aesthetics) --- */
+        .project-list { display: flex; flex-direction: column; gap: 100px; }
+
+        .project-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            opacity: 0; /* JS Reveal Start State */
+            transform: translateY(50px);
+            transition: 0.8s ease-out;
+        }
+        .project-item.visible { opacity: 1; transform: translateY(0); }
+
+        .project-visual {
+            height: 400px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .project-visual img {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: grayscale(100%); transition: 0.5s;
+        }
+        .project-item:hover .project-visual img { filter: grayscale(0%); transform: scale(1.02); }
+
+        .project-info h3 { font-size: 2.5rem; margin-bottom: 20px; }
+        .project-info p { color: var(--text-sec); margin-bottom: 30px; font-size: 1.1rem; }
+        
+        .tags { display: flex; gap: 10px; margin-bottom: 40px; }
+        .tag { 
+            padding: 6px 12px; border: 1px solid var(--glass-border); 
+            border-radius: 20px; font-size: 0.85rem; color: var(--text-main); 
+        }
+
+        .project-link {
+            font-family: 'Space Grotesk'; text-transform: uppercase; letter-spacing: 2px;
+            color: var(--primary); font-weight: 700; display: flex; align-items: center; gap: 10px;
+            transition: 0.3s;
+        }
+        .project-link:hover { color: white; }
+
+        /* --- FOOTER --- */
+        .footer {
+            padding: 80px 0; text-align: center; border-top: 1px solid var(--glass-border);
+            color: var(--text-sec); margin-top: 50px;
+        }
+
+        /* --- MISSION CONTROL DASHBOARD --- */
+        .mission-control-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 20px;
+            min-height: 450px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0,0,0,0.4);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* List Styles */
+        .module-list { display: flex; flex-direction: column; gap: 10px; }
+
+        .module-item {
+            padding: 15px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hover & Active States */
+        .module-item:hover { border-color: var(--text-sec); background: rgba(255,255,255,0.05); }
+        .module-item.active { 
+            border-color: var(--primary); 
+            background: rgba(10, 255, 255, 0.05);
+        }
+        /* Little glowing indicator on active tab */
+        .module-item.active::before {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+            width: 3px; background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .module-header { display: flex; justify-content: space-between; margin-bottom: 5px; align-items: center; }
+        .module-id { font-size: 0.7rem; color: var(--text-sec); font-family: 'Space Grotesk'; letter-spacing: 1px; }
+        .module-name { font-weight: bold; color: white; font-family: 'Space Grotesk'; font-size: 1rem; }
+
+        .module-status { font-size: 0.75rem; color: var(--text-sec); }
+        .live { color: #0affff; text-shadow: 0 0 5px #0affff; }
+        .exp { color: #bd34fe; text-shadow: 0 0 5px #bd34fe; }
+        .beta { color: #ffae00; }
+
+        /* Display Screen Styles */
+        .visual-display {
+            background: #080808;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border-radius: 6px;
+        }
+
+        .display-content {
+            flex-grow: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s ease-in-out;
+        }
+
+        .display-img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Code Block Styling (The "No GIF" Fix) */
+        .code-block {
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: var(--primary);
+            padding: 20px;
+            white-space: pre-wrap; /* Keeps formatting */
+            text-align: left;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            background: rgba(0,0,0,0.8);
+            line-height: 1.4;
+        }
+
+        /* Footer of the Screen */
+        .display-footer {
+            height: 40px;
+            border-top: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.02);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            font-family: 'Space Grotesk';
+            font-size: 0.75rem;
+            color: var(--text-sec);
+        }
+
+        .cyber-link-small { color: var(--text-sec); transition: 0.2s; font-weight: bold; }
+        .cyber-link-small:hover { color: var(--primary); }
+
+        /* Scanlines Animation */
+        .scanlines {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Mobile Fix */
+        @media (max-width: 768px) {
+            .mission-control-grid { grid-template-columns: 1fr; }
+            .visual-display { height: 300px; }
+        }
+
+        /* --- MOBILE OPTIMIZATION (Mobile Test) --- */
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero h1 { font-size: 3rem; }
+            .btn-group { justify-content: center; }
+            .profile-card { margin: 0 auto; width: 100%; max-width: 300px; height: 350px; }
+            .project-item { grid-template-columns: 1fr; gap: 30px; }
+            .cyber-grid { grid-template-columns: 1fr; }
+            .section-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .section-header p { text-align: left; }
+            /* Disable custom cursor on mobile */
+            .cursor-dot, .cursor-outline { display: none; }
+            * { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Background -->
+    <div class="ambient-light">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <div class="container">
+        
+        <!-- HERO SECTION (5-Second Rule Passed) -->
+        <section class="hero">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge"> Creative Technologist // India</div>
+                    <h1>SkyDecay</h1>
+                    <p>
+                        I engineer digital realities. From <b>Computer Vision</b> augmentations to <b>Immersive Web</b> experiences, 
+                        I build software that sees, listens, and reacts.
+                    </p>
+                    
+                    <div class="btn-group">
+                        <a href="https://github.com/skyplay-code" target="_blank" class="btn">
+                            GITHUB PROTOCOLS <i class="fa-solid fa-code-branch"></i>
+                        </a>
+                        <a href="mailto:skydecay1@proton.me" class="btn">
+                            INITIATE CONTACT <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3D TILT CARD (The Visual Hook) -->
+                <div class="profile-card-wrap">
+                    <div class="profile-card" id="tilt-card">
+                        <!-- CRITICAL: Put your high-res photo here -->
+                        <img src="./avatar.png" alt="SkyDecay" class="profile-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- TECH STRIP (Proof of Competence) -->
+    <div class="tech-strip">
+        <div class="container" style="display:flex; width:100%; justify-content:space-between;">
+            <span class="tech-item">OPENCV <span class="separator">/</span></span>
+            <span class="tech-item">MEDIAPIPE <span class="separator">/</span></span>
+            <span class="tech-item">YOLO v8 <span class="separator">/</span></span>
+            <span class="tech-item">REACT <span class="separator">/</span></span>
+            <span class="tech-item">TYPESCRIPT <span class="separator">/</span></span>
+            <span class="tech-item">GENERATIVE AI</span>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <!-- SECTION 1: VISION & AUGMENTATION (MISSION CONTROL DASHBOARD) -->
+        <section class="projects" id="vision-section">
+            <div class="section-header">
+                <h2>Vision Modules</h2>
+                <p>Select a module to view diagnostic data.</p>
+            </div>
+        
+            <!-- The Interactive Dashboard -->
+            <div class="mission-control-grid">
+
+                <!-- LEFT: THE MODULE LIST (Tabs) -->
+                <div class="module-list">
+                <!-- Module 1 -->
+                <div class="module-item active" onclick="loadModule(0)">
+                    <div class="module-header">
+                        <span class="module-id">SYS_01</span>
+                        <span class="module-name">Terminator_HUD.py</span>
+                    </div>
+                    <div class="module-status">STATUS: <span class="live">ONLINE</span></div>
+                </div>
+            
+                <!-- Module 2 -->
+                <div class="module-item" onclick="loadModule(1)">
+                    <div class="module-header">
+                        <span class="module-id">SYS_02</span>
+                        <span class="module-name">Refraction_Cloak.py</span>
+                    </div>
+                    <div class="module-status">STATUS: <span class="exp">CLASSIFIED</span></div>
+                </div>
+            
+                <!-- Module 3 -->
+                <div class="module-item" onclick="loadModule(2)">
+                    <div class="module-header">
+                        <span class="module-id">SYS_03</span>
+                        <span class="module-name">Time_Rift.py</span>
+                    </div>
+                    <div class="module-status">STATUS: <span class="beta">RENDERING</span></div>
+                </div>
+            
+                <!-- Module 4 -->
+                <div class="module-item" onclick="loadModule(3)">
+                    <div class="module-header">
+                        <span class="module-id">SYS_04</span>
+                        <span class="module-name">Combat_Analyzer.py</span>
+                    </div>
+                    <div class="module-status">STATUS: <span class="live">ACTIVE</span></div>
+                </div>
+            </div>
+            
+                <!-- RIGHT: THE VISUALIZER (Screen) -->
+                <div class="visual-display">
+                    <!-- Scanline Overlay for "Hacker" Vibe -->
+                    <div class="scanlines"></div>
+
+                    <!-- Content Area (Changed by JS) -->
+                    <div class="display-content" id="display-screen">
+                        <!-- Javascript will inject GIF or Code here -->
+                    </div>
+                
+                    <div class="display-footer">
+                        <span id="display-caption">SYSTEM INITIALIZED // SELECT MODULE</span>
+                        <a href="https://github.com/skyplay-code/python" target="_blank" class="cyber-link-small">
+                            [ VIEW SOURCE CODE ]
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: IMMERSIVE WEB (Aesthetics & UX) -->
+        <section class="projects">
+            <div class="section-header">
+                <h2>Immersive Web</h2>
+                <p>Frontend experiences focusing on Audio, Visuals, and Privacy.</p>
+            </div>
+
+            <div class="project-list">
+                
+                <!-- Project: The AI Codex (Visual Masterpiece) -->
+                <div class="project-item">
+                    <div class="project-info">
+                        <h3>The AI Codex</h3>
+                        <p>
+                            An ambient interactive essay exploring machine consciousness. Features 
+                            <strong>cursor-reactive particle physics</strong> (Canvas API) and spatial audio integration.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">HTML, CSS, JS</span>
+                            <span class="tag">Canvas</span>
+                            <span class="tag">Generative UI</span>
+                        </div>
+                        <a href="https://ai-philosophy-remake.vercel.app/" target="_blank" class="project-link">
+                            Enter Simulation <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="project-visual">
+                        <!-- TODO: Screenshot of your Stars/Space background -->
+                        <img src="./aicodex.png" alt="AI Codex">
+                    </div>
+                </div>
+
+                <!-- Project: PDF Archive Hub (Utility/Data) -->
+                <div class="project-item">
+                    <div class="project-visual">
+                        <!-- TODO: Screenshot of the PDF Library -->
+                        <img src="./archive.png" alt="Archive Hub">
+                    </div>
+                    <div class="project-info">
+                        <h3>PDF Archive Hub</h3>
+                        <p>
+                            A centralized academic resource engine. Built by scraping thousands of NCERT/JEE documents using 
+                            <strong>Python Automation</strong> and serving them via a clean React interface.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">Web Scraping</span>
+                            <span class="tag">HTML, CSS, JS</span>
+                            <span class="tag">Data Structure</span>
+                        </div>
+                        <a href="https://pdf-library-three.vercel.app/" target="_blank" class="project-link">
+                            Access Archives <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Designed & Engineered by SkyDecay © 2026</p>
+        </footer>
+    </div>
+
+    <!-- JAVASCRIPT (Required for 3D Tilt, Cursor, and Animations) -->
+    <script>
+        // 1. CUSTOM CURSOR
+        const cursorDot = document.querySelector('#cursor-dot');
+        const cursorOutline = document.querySelector('#cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            // Dot follows instantly
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Outline follows with delay (Smooth Feel)
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Hover effects for cursor (Interactive UX)
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                cursorOutline.style.width = '60px';
+                cursorOutline.style.height = '60px';
+                cursorOutline.style.borderColor = 'var(--primary)';
+                cursorOutline.style.backgroundColor = 'rgba(10, 255, 255, 0.1)';
+            });
+            link.addEventListener('mouseleave', () => {
+                cursorOutline.style.width = '40px';
+                cursorOutline.style.height = '40px';
+                cursorOutline.style.borderColor = 'rgba(255, 255, 255, 0.5)';
+                cursorOutline.style.backgroundColor = 'transparent';
+            });
+        });
+
+        // 2. 3D TILT EFFECT (Subtle Interaction)
+        const card = document.getElementById('tilt-card');
+        const container = document.querySelector('.profile-card-wrap');
+
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            // Calculate rotation
+            const xRotation = -1 * ((y - rect.height/2) / 10);
+            const yRotation = (x - rect.width/2) / 10;
+            
+            card.style.transform = `perspective(1000px) rotateX(${xRotation}deg) rotateY(${yRotation}deg)`;
+        });
+
+        container.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+        });
+
+        // --- MISSION CONTROL LOGIC ---
+        const modules = [
+            {
+                // 1. TERMINATOR HUD (YOLO + Face Mesh)
+                // Action: Record a GIF of you looking at objects (Phone, Cup)
+                type: "image", 
+                src: "./ardemo_anim.gif", 
+                caption: "OBJECT RECOGNITION // GAZE TRACKING",
+            },
+            {
+                // 2. REFRACTION CLOAK (The Math Flex)
+                type: "code",
+                caption: "LIGHT REFRACTION // SOBEL GRADIENTS",
+                content: `def apply_glass_shader(self, bg, user, mask):
+          # 1. Calculate Gradients (Light Direction)
+          gray_user = cv2.cvtColor(user, cv2.COLOR_BGR2GRAY)
+          flow_x = cv2.Sobel(gray_user, cv2.CV_32F, 1, 0, ksize=3)
+          flow_y = cv2.Sobel(gray_user, cv2.CV_32F, 0, 1, ksize=3)
+            
+          # 2. Create Displacement Map
+          grid_x, grid_y = np.meshgrid(np.arange(w), np.arange(h))
+            
+          # 3. Bend Light (Offset pixels based on gradient)
+          map_x = grid_x + ((flow_x / 255.0) * self.DISTORTION_STRENGTH)
+          map_y = grid_y + ((flow_y / 255.0) * self.DISTORTION_STRENGTH)
+            
+          # 4. Remap pixels (Lens Effect)
+          return cv2.remap(bg, map_x, map_y, interpolation=cv2.INTER_LINEAR)`
+            },
+            {
+                // 3. TIME RIFT (The Creative Flex)
+                type: "code",
+                caption: "TEMPORAL BUFFER // REALITY MASKING",
+                content: `class TimeRipper:
+          def __init__(self):
+            # Circular Buffer for Time Travel (60 Frames)
+            self.frame_buffer = deque(maxlen=60)
+            
+          def render_rift(self, current_frame, mask):
+            # Fetch the "Past" frame
+            past_frame = self.frame_buffer[0]
+            
+            # Stylize the Past (Purple Tint + Blur)
+            past_styled = self.apply_time_distortion(past_frame)
+            
+            # Composite Reality vs. Time Rift
+            # Formula: (Past * Mask) + (Present * (1 - Mask))
+            rift = cv2.bitwise_and(past_styled, past_styled, mask=mask)
+            reality = cv2.bitwise_and(current_frame, current_frame, mask=cv2.bitwise_not(mask))
+            
+            return cv2.add(rift, reality)`
+            },
+            {
+                // 4. COMBAT ANALYZER (The Logic Flex)
+                type: "code",
+                caption: "VELOCITY TRACKING // WEAK POINT DETECTION",
+                content: `def calculate_velocity(self, pose):
+          # Track Wrist Speed for Threat Detection
+          curr_time = time.time()
+          dt = curr_time - self.last_time
+            
+          if 16 in pose and 16 in self.prev_pose:
+              p1 = pose[16] # Current Wrist Pos
+              p2 = self.prev_pose[16] # Previous Wrist Pos
+            
+              # Euclidean Distance / Time
+              dist = math.hypot(p2[0]-p1[0], p2[1]-p1[1])
+              velocity = dist / dt
+            
+              # Trigger Alert if "Kinetic Surge" detected
+              if velocity > self.PUNCH_THRESH:
+                  return "THREAT_DETECTED_KINETIC_SURGE"`
+            }
+        ];
+        
+        const displayScreen = document.getElementById('display-screen');
+        const displayCaption = document.getElementById('display-caption');
+        const moduleItems = document.querySelectorAll('.module-item');
+        
+        function loadModule(index) {
+            // 1. Update Active Class
+            moduleItems.forEach(item => item.classList.remove('active'));
+            moduleItems[index].classList.add('active');
+        
+            // 2. Fade Out
+            displayScreen.style.opacity = 0;
+
+            // 3. Swap Content & Fade In
+            setTimeout(() => {
+                const data = modules[index];
+                displayCaption.innerText = data.caption;
+                displayScreen.innerHTML = ''; // Clear old content
+
+                if (data.type === 'image') {
+                    const img = document.createElement('img');
+                    img.src = data.src;
+                    img.className = 'display-img';
+                    img.alt = "Demo Visualization";
+                    displayScreen.appendChild(img);
+                } else if (data.type === 'code') {
+                    const pre = document.createElement('pre');
+                    pre.className = 'code-block';
+                    pre.innerText = data.content;
+                    displayScreen.appendChild(pre);
+                }
+
+                displayScreen.style.opacity = 1; // Fade in
+            }, 200);
+        }
+
+        // Load first module on page load
+        loadModule(0);
+
+        // 3. SCROLL REVEAL (Animation Trigger)
+        // This ensures content fades in as you scroll, preventing a "static" feel
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.project-item, .cyber-grid').forEach(item => {
+            observer.observe(item);
+        });
+
+        console.log("%c System Online: Welcome SkyDecay ", "background: #0affff; color: #000; padding: 5px; font-weight: bold;");
+    </script>
+</body>
+</html>
